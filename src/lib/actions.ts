@@ -2,6 +2,7 @@
 
 import { generateArtworkNarration } from '@/ai/flows/generate-artwork-narration';
 import { matchArtworkAndProvideDetails } from '@/ai/flows/match-artwork-and-provide-details';
+import { chatWithArtwork, type ChatWithArtworkInput } from '@/ai/flows/chat-with-artwork';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
 export async function getNarration(description: string): Promise<{ audioDataUri?: string, error?: string }> {
@@ -24,9 +25,8 @@ export async function handleScan(photoDataUri: string) {
     });
 
     if (result.matchFound && result.artworkDetails) {
-      // The mock flow always returns 'Mona Lisa'. Find its ID.
       const matchedArtwork = PlaceHolderImages.find(
-        (art) => art.title === result.artworkDetails.title
+        (art) => art.id === result.artworkDetails!.id
       );
       if (matchedArtwork) {
         return { success: true, artworkId: matchedArtwork.id };
@@ -36,5 +36,17 @@ export async function handleScan(photoDataUri: string) {
   } catch (error) {
     console.error('Scan failed:', error);
     return { success: false, message: 'An unexpected error occurred during the scan.' };
+  }
+}
+
+
+export async function getChatResponse(input: ChatWithArtworkInput): Promise<{ answer?: string, error?: string }> {
+  try {
+    const result = await chatWithArtwork(input);
+    return { answer: result.answer };
+  } catch (error) {
+    console.error('Error getting chat response:', error);
+    const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
+    return { error: `Failed to get response. ${errorMessage}` };
   }
 }

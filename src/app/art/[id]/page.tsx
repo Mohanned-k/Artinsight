@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
 import ArtworkDetailClient from '@/components/ArtworkDetailClient';
+import ArtworkChat from '@/components/ArtworkChat';
 import type { Metadata, ResolvingMetadata } from 'next';
 
 type Props = {
@@ -49,23 +50,26 @@ export default function ArtPage({ params }: Props) {
             />
           </div>
         </div>
-        <div className="md:col-span-2">
-          <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight">
-            {artwork.title}
-          </h1>
-          <h2 className="mt-2 text-2xl text-muted-foreground">
-            {artwork.artist}
-          </h2>
-          <div className="mt-4 flex items-center gap-2">
-            <Badge variant="secondary">{artwork.year}</Badge>
+        <div className="md:col-span-2 space-y-8">
+          <div>
+            <h1 className="font-headline text-4xl md:text-5xl font-bold tracking-tight">
+              {artwork.title}
+            </h1>
+            <h2 className="mt-2 text-2xl text-muted-foreground">
+              {artwork.artist}
+            </h2>
+            <div className="mt-4 flex items-center gap-2">
+              <Badge variant="secondary">{artwork.year}</Badge>
+            </div>
+            <p className="mt-6 text-base md:text-lg leading-relaxed text-foreground/80">
+              {artwork.description}
+            </p>
           </div>
-          <p className="mt-6 text-base md:text-lg leading-relaxed text-foreground/80">
-            {artwork.description}
-          </p>
-          <div className="mt-8">
-            <ArtworkDetailClient artwork={artwork} />
-          </div>
+          <ArtworkDetailClient artwork={artwork} />
         </div>
+      </div>
+      <div className="mt-12 lg:mt-16">
+        <ArtworkChat artwork={artwork} />
       </div>
     </div>
   );

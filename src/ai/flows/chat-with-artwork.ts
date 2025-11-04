@@ -17,13 +17,13 @@ const ArtworkContextSchema = z.object({
   description: z.string(),
 });
 
-export const ChatWithArtworkInputSchema = z.object({
+const ChatWithArtworkInputSchema = z.object({
   artwork: ArtworkContextSchema.describe('The artwork context.'),
   question: z.string().describe("The user's question about the artwork."),
 });
 export type ChatWithArtworkInput = z.infer<typeof ChatWithArtworkInputSchema>;
 
-export const ChatWithArtworkOutputSchema = z.object({
+const ChatWithArtworkOutputSchema = z.object({
   answer: z.string().describe("The AI's answer to the user's question."),
 });
 export type ChatWithArtworkOutput = z.infer<typeof ChatWithArtworkOutputSchema>;

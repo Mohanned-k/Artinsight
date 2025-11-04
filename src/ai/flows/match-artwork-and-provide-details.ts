@@ -17,12 +17,13 @@ const MatchArtworkAndProvideDetailsInputSchema = z.object({
   photoDataUri: z
     .string()
     .describe(
-      "A photo of the artwork, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'."
+      "A photo of the artwork, as a data URI that must include a MIME type and use Base64 encoding. Expected format: 'data:<mimetype>;base64,<encoded_data>'"
     ),
 });
 export type MatchArtworkAndProvideDetailsInput = z.infer<typeof MatchArtworkAndProvideDetailsInputSchema>;
 
 const ArtworkDetailsSchema = z.object({
+  id: z.string().describe('The ID of the artwork.'),
   title: z.string().describe('The title of the artwork.'),
   artist: z.string().describe('The artist of the artwork.'),
   year: z.string().describe('The year the artwork was created.'),
@@ -41,6 +42,35 @@ export async function matchArtworkAndProvideDetails(input: MatchArtworkAndProvid
   return matchArtworkAndProvideDetailsFlow(input);
 }
 
+const artworkMatcherPrompt = ai.definePrompt({
+    name: 'artworkMatcherPrompt',
+    input: {
+        schema: z.object({
+            photoDataUri: z.string(),
+            artworkList: z.string(),
+        })
+    },
+    output: {
+        schema: z.object({
+            artworkId: z.string().describe("The ID of the artwork from the list that best matches the image. If no strong match is found, respond with 'null'.")
+        })
+    },
+    prompt: `
+        You are an art expert. Your task is to identify an artwork from an image.
+        You will be given a photo of an artwork and a list of artworks from our gallery.
+        Compare the photo against the list of artworks and determine which one is the best match.
+
+        Only return the ID of the artwork from the list if you are confident in the match. If there is no clear match, return 'null'.
+
+        Available Artworks (in JSON format):
+        {{{artworkList}}}
+
+        Image to identify:
+        {{media url=photoDataUri}}
+    `
+});
+
+
 const matchArtworkAndProvideDetailsFlow = ai.defineFlow(
   {
     name: 'matchArtworkAndProvideDetailsFlow',
@@ -48,31 +78,43 @@ const matchArtworkAndProvideDetailsFlow = ai.defineFlow(
     outputSchema: MatchArtworkAndProvideDetailsOutputSchema,
   },
   async input => {
-    // This is a placeholder that always returns a positive match with mock data for "Mona Lisa".
-    const mockArtworkDetails = PlaceHolderImages.find(art => art.id === 'mona-lisa');
+    const artworkListStr = JSON.stringify(PlaceHolderImages.map(art => ({id: art.id, title: art.title, artist: art.artist})));
+    
+    const { output } = await artworkMatcherPrompt({
+        photoDataUri: input.photoDataUri,
+        artworkList: artworkListStr,
+    });
 
-    if (!mockArtworkDetails) {
-        throw new Error("Mock artwork 'Mona Lisa' not found in seed data.");
+    if (!output || !output.artworkId || output.artworkId === 'null') {
+      return {
+        matchFound: false,
+      };
+    }
+
+    const matchedArtwork = PlaceHolderImages.find(art => art.id === output.artworkId);
+
+    if (!matchedArtwork) {
+        return { matchFound: false };
     }
 
     const matchFound = true;
 
     let audioDataUri: string | undefined = undefined;
     try {
-      const narrationOutput = await generateArtworkNarration({ artworkDescription: mockArtworkDetails.description });
+      const narrationOutput = await generateArtworkNarration({ artworkDescription: matchedArtwork.description });
       audioDataUri = narrationOutput.audioDataUri;
     } catch (error) {
       console.error('Error generating narration:', error);
     }
     
     const artworkDetailsWithAudio = {
-        ...mockArtworkDetails,
+        ...matchedArtwork,
         audioUrl: audioDataUri,
     }
 
     return {
       artworkDetails: matchFound ? artworkDetailsWithAudio : undefined,
-      matchFound: matchFound,
+      matchFound,
     };
   }
 );

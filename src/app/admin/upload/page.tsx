@@ -19,18 +19,21 @@ import { Checkbox } from '@/components/ui/checkbox';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { useToast } from '@/hooks/use-toast';
 import { UploadCloud, Loader2 } from 'lucide-react';
+import { addArtwork } from '@/lib/actions';
+import { useState } from 'react';
 
 const formSchema = z.object({
   title: z.string().min(2, 'Title must be at least 2 characters.'),
   artist: z.string().min(2, 'Artist name must be at least 2 characters.'),
   year: z.string().min(4, 'Year must be at least 4 characters.'),
   description: z.string().min(10, 'Description must be at least 10 characters.'),
-  image: z.any().refine((file) => file?.length == 1, 'Image is required.'),
+  image: z.instanceof(FileList).refine((files) => files?.length === 1, 'Image is required.'),
   generateAudio: z.boolean().default(false),
 });
 
 export default function AdminUploadPage() {
   const { toast } = useToast();
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -43,21 +46,51 @@ export default function AdminUploadPage() {
     },
   });
 
-  const { isSubmitting } = form.formState;
+  const fileRef = form.register("image");
 
-  function onSubmit(values: z.infer<typeof formSchema>) {
-    // Simulate API call
-    console.log(values);
-    return new Promise((resolve) => {
-        setTimeout(() => {
+  async function onSubmit(values: z.infer<typeof formSchema>) {
+    setIsSubmitting(true);
+    const file = values.image[0];
+
+    if (!file) {
+        toast({ variant: 'destructive', title: 'No file selected' });
+        setIsSubmitting(false);
+        return;
+    }
+
+    const reader = new FileReader();
+    reader.readAsDataURL(file);
+    reader.onload = async () => {
+        const base64Image = reader.result as string;
+
+        const result = await addArtwork({
+            title: values.title,
+            artist: values.artist,
+            year: values.year,
+            description: values.description,
+            image: base64Image,
+            generateAudio: values.generateAudio,
+        });
+
+        if (result.success) {
             toast({
               title: 'Artwork Submitted',
               description: `${values.title} has been added to the gallery.`,
             });
             form.reset();
-            resolve(true);
-        }, 2000);
-    });
+        } else {
+            toast({
+              variant: 'destructive',
+              title: 'Upload Failed',
+              description: result.error,
+            });
+        }
+        setIsSubmitting(false);
+    };
+    reader.onerror = () => {
+        toast({ variant: 'destructive', title: 'Failed to read file' });
+        setIsSubmitting(false);
+    }
   }
 
   return (
@@ -144,8 +177,7 @@ export default function AdminUploadPage() {
                                     <p className="mb-2 text-sm text-muted-foreground"><span className="font-semibold">Click to upload</span> or drag and drop</p>
                                     <p className="text-xs text-muted-foreground">PNG, JPG, or WEBP (MAX. 5MB)</p>
                                 </div>
-                                <Input id="dropzone-file" type="file" className="hidden" 
-                                    onChange={(e) => field.onChange(e.target.files)}
+                                <Input id="dropzone-file" type="file" className="hidden" {...fileRef}
                                 />
                             </label>
                         </div> 

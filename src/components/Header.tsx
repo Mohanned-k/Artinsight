@@ -30,7 +30,7 @@ export default function Header() {
             </Link>
           </Button>
           <Button variant="ghost" asChild>
-            <Link href="/admin">
+            <Link href="/admin/login">
               <Shield className="h-4 w-4 mr-2" />
               Admin
             </Link>

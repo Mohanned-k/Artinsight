@@ -27,7 +27,7 @@ const formSchema = z.object({
   artist: z.string().min(2, 'Artist name must be at least 2 characters.'),
   year: z.string().min(4, 'Year must be at least 4 characters.'),
   description: z.string().min(10, 'Description must be at least 10 characters.'),
-  image: z.instanceof(FileList).refine((files) => files?.length === 1, 'Image is required.'),
+  image: z.any().refine((files) => files?.length === 1, 'Image is required.'),
   generateAudio: z.boolean().default(false),
 });
 

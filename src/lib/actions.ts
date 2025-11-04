@@ -1,10 +1,8 @@
-// @ts-nocheck
 'use server';
 
 import { generateArtworkNarration } from '@/ai/flows/generate-artwork-narration';
 import { matchArtworkAndProvideDetails } from '@/ai/flows/match-artwork-and-provide-details';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { redirect } from 'next/navigation';
 
 export async function getNarration(description: string) {
   try {
@@ -20,10 +18,8 @@ export async function getNarration(description: string) {
 
 export async function handleScan(photoDataUri: string) {
   try {
-    // In a real app, photoDataUri would be from the camera.
-    // Here we simulate it. The AI flow is also mocked.
     const result = await matchArtworkAndProvideDetails({
-      photoDataUri: 'data:image/jpeg;base64,dummy', // The backend is mocked, so the data URI content doesn't matter
+      photoDataUri: photoDataUri,
     });
 
     if (result.matchFound && result.artworkDetails) {

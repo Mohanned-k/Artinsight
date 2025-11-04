@@ -7,6 +7,7 @@ import {
   BarChart,
   UploadCloud,
   Palette,
+  Settings,
 } from 'lucide-react';
 import {
   Tooltip,

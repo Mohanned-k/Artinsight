@@ -4,7 +4,7 @@ import { generateArtworkNarration } from '@/ai/flows/generate-artwork-narration'
 import { matchArtworkAndProvideDetails } from '@/ai/flows/match-artwork-and-provide-details';
 import { PlaceHolderImages } from '@/lib/placeholder-images';
 
-export async function getNarration(description: string) {
+export async function getNarration(description: string): Promise<{ audioDataUri?: string, error?: string }> {
   try {
     const result = await generateArtworkNarration({
       artworkDescription: description,
@@ -12,7 +12,8 @@ export async function getNarration(description: string) {
     return { audioDataUri: result.audioDataUri };
   } catch (error) {
     console.error('Error generating narration:', error);
-    return { error: 'Failed to generate audio narration.' };
+    const errorMessage = error instanceof Error ? error.message : 'An unknown error occurred.';
+    return { error: `Failed to generate audio narration. ${errorMessage}` };
   }
 }
 

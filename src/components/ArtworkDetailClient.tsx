@@ -23,17 +23,34 @@ export default function ArtworkDetailClient({
   const handleListen = () => {
     setError(null);
     startTransition(async () => {
-      const result = await getNarration(artwork.description);
-      if (result.error) {
-        setError(result.error);
-        toast({
-          variant: 'destructive',
-          title: 'Audio Generation Failed',
-          description: result.error,
-        });
-      } else {
-        setAudioDataUri(result.audioDataUri!);
-      }
+        try {
+            const result = await getNarration(artwork.description);
+            if (result.error) {
+              setError(result.error);
+              toast({
+                variant: 'destructive',
+                title: 'Audio Generation Failed',
+                description: result.error,
+              });
+            } else if(result.audioDataUri) {
+              setAudioDataUri(result.audioDataUri);
+            } else {
+                setError('Received an empty response from the server.');
+                toast({
+                    variant: 'destructive',
+                    title: 'Audio Generation Failed',
+                    description: 'Received an empty response from the server.',
+                });
+            }
+        } catch (e: any) {
+            const errorMessage = e.message || 'An unexpected error occurred.';
+            setError(errorMessage);
+            toast({
+              variant: 'destructive',
+              title: 'Audio Generation Failed',
+              description: errorMessage,
+            });
+        }
     });
   };
 

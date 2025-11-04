@@ -1,3 +1,94 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "mona-lisa",
+      "title": "Mona Lisa",
+      "artist": "Leonardo da Vinci",
+      "year": "c. 1503-1506",
+      "description": "A half-length portrait painting by Italian artist Leonardo da Vinci. Considered an archetypal masterpiece of the Italian Renaissance, it has been described as 'the best known, the most visited, the most written about, the most sung about, the most parodied work of art in the world'.",
+      "imageUrl": "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHx3b21hbiUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MjE1NDMxOHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "starry-night",
+      "title": "The Starry Night",
+      "artist": "Vincent van Gogh",
+      "year": "1889",
+      "description": "An oil on canvas painting by Dutch Post-Impressionist painter Vincent van Gogh. It depicts the view from the east-facing window of his asylum room at Saint-Rémy-de-Provence, just before sunrise, with the addition of an imaginary village.",
+      "imageUrl": "https://images.unsplash.com/photo-1724515344467-aeaee83c5eb0?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxzd2lybGluZyUyMHNreXxlbnwwfHx8fDE3NjIxODE0NjN8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "swirling sky"
+    },
+    {
+      "id": "the-persistence-of-memory",
+      "title": "The Persistence of Memory",
+      "artist": "Salvador Dalí",
+      "year": "1931",
+      "description": "A 1931 painting by artist Salvador Dalí and one of the most recognizable works of Surrealism. The painting has been in the collection of the Museum of Modern Art (MoMA) in New York City since 1934.",
+      "imageUrl": "https://images.unsplash.com/photo-1718803597223-f7beeb310d3b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxtZWx0aW5nJTIwY2xvY2tzfGVufDB8fHx8MTc2MjE2MDIwM3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "melting clocks"
+    },
+    {
+      "id": "the-scream",
+      "title": "The Scream",
+      "artist": "Edvard Munch",
+      "year": "1893",
+      "description": "The popular name given to a composition created by Norwegian Expressionist artist Edvard Munch in 1893. The agonized face in the painting has become one of the most iconic images of art, seen as symbolizing the anxiety of the human condition.",
+      "imageUrl": "https://images.unsplash.com/photo-1590285381943-9fbf39f4f75d?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxhbnhpb3VzJTIwZmlndXJlfGVufDB8fHx8MTc2MjE2ODk5M3ww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "anxious figure"
+    },
+    {
+      "id": "girl-with-a-pearl-earring",
+      "title": "Girl with a Pearl Earring",
+      "artist": "Johannes Vermeer",
+      "year": "c. 1665",
+      "description": "An oil painting by Dutch Golden Age painter Johannes Vermeer, dated c. 1665. Going by various names over the centuries, it became known by its present title towards the end of the 20th century after the large pearl earring worn by the girl portrayed there.",
+      "imageUrl": "https://images.unsplash.com/photo-1636302925769-cc1972967c2b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxnaXJsJTIwZWFycmluZ3xlbnwwfHx8fDE3NjIyMjg5NTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "girl earring"
+    },
+    {
+      "id": "the-night-watch",
+      "title": "The Night Watch",
+      "artist": "Rembrandt van Rijn",
+      "year": "1642",
+      "description": "The common name of one of the most famous works by Dutch painter Rembrandt van Rijn. The painting is famous for three things: its colossal size, the dramatic use of light and shadow, and the perception of motion in what would have traditionally been a static military group portrait.",
+      "imageUrl": "https://images.unsplash.com/photo-1753289595399-341aaf3b1ee1?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxncm91cCUyMHBvcnRyYWl0fGVufDB8fHx8MTc2MjIyODk1OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "group portrait"
+    },
+    {
+      "id": "guernica",
+      "title": "Guernica",
+      "artist": "Pablo Picasso",
+      "year": "1937",
+      "description": "A large 1937 oil painting on canvas by Spanish artist Pablo Picasso. It is one of his best-known works, regarded by many art critics as the most moving and powerful anti-war painting in history. It is exhibited in the Museo Reina Sofía in Madrid.",
+      "imageUrl": "https://images.unsplash.com/photo-1751730740419-8ce45dde8b53?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxhbnRpLXdhciUyMHBhaW50aW5nfGVufDB8fHx8MTc2MjIyODk1OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "anti-war painting"
+    },
+    {
+      "id": "the-kiss",
+      "title": "The Kiss",
+      "artist": "Gustav Klimt",
+      "year": "1907-1908",
+      "description": "An oil-on-canvas painting with added gold leaf, silver and platinum by the Austrian Symbolist painter Gustav Klimt. It was painted at some point in 1907 and 1908, during the height of what scholars call his 'Golden Period'.",
+      "imageUrl": "https://images.unsplash.com/photo-1650667052997-d105de8d4926?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxjb3VwbGUlMjBlbWJyYWNpbmd8ZW58MHx8fHwxNzYyMTI0NzE0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "couple embracing"
+    },
+    {
+      "id": "american-gothic",
+      "title": "American Gothic",
+      "artist": "Grant Wood",
+      "year": "1930",
+      "description": "A 1930 painting by Grant Wood in the collection of the Art Institute of Chicago. Wood was inspired to paint what is now known as the American Gothic House in Eldon, Iowa, along with 'the kind of people I fancied should live in that house.'",
+      "imageUrl": "https://images.unsplash.com/photo-1725355081671-dcd5b7ac799c?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxmYXJtZXIlMjBkYXVnaHRlcnxlbnwwfHx8fDE3NjIyMjg5NTl8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "farmer daughter"
+    },
+    {
+      "id": "the-birth-of-venus",
+      "title": "The Birth of Venus",
+      "artist": "Sandro Botticelli",
+      "year": "c. 1484-1486",
+      "description": "A painting by the Italian artist Sandro Botticelli, probably made in the mid-1480s. It depicts the goddess Venus arriving at the shore after her birth, when she had emerged from the sea fully-grown.",
+      "imageUrl": "https://images.unsplash.com/photo-1736981188715-907468aed70f?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw4fHxnb2RkZXNzJTIwc2VhfGVufDB8fHx8MTc2MjIyODk1OXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "goddess sea"
+    }
+  ]
 }

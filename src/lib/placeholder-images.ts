@@ -1,10 +1,13 @@
 import data from './placeholder-images.json';
 
-export type ImagePlaceholder = {
+export type Artwork = {
   id: string;
+  title: string;
+  artist: string;
+  year: string;
   description: string;
   imageUrl: string;
   imageHint: string;
 };
 
-export const PlaceHolderImages: ImagePlaceholder[] = data.placeholderImages;
+export const PlaceHolderImages: Artwork[] = data.placeholderImages;
